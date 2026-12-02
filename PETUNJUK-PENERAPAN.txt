@@ -1,0 +1,29 @@
+PAKET RUMAH KITA — FONDASI SAMPAI FASE 7 KESISWAAN
+
+1. Cadangkan proyek Rumah Kita dan database Anda sebelum menyalin file.
+2. Ekstrak isi ZIP ini ke ROOT proyek Laravel yang sudah ada (mis. D:\laragon\www\rumah-kita). Pertahankan struktur folder dan izinkan file baru ditambahkan serta file yang sama diperbarui.
+3. File .env, database/database.sqlite, vendor, dan node_modules TIDAK ikut dalam paket, jadi milik lokal Anda tidak tertimpa.
+4. Jalankan perintah:
+
+   composer install
+   php artisan migrate
+   php artisan db:seed --class=RoleSeeder
+   php artisan optimize:clear
+   php artisan test
+
+5. Bila belum ada akun, buat akun pertama:
+
+   php artisan rk:buat-user <username> super-admin --nama="Nama Lengkap"
+
+   Password awal acak dicetak di terminal dan wajib diganti saat login pertama.
+
+6. Verifikasi hasil: php artisan test harus menampilkan 45 passed (165 assertions). Rincian ada di README-INSTALL.md dan LAPORAN-PENGUJIAN.md.
+
+Kondisi paket (sesuai PRD):
+- Fase 1-4 selesai: fondasi, website publik, data master, SPMB online.
+- Fase 5-7 selesai dengan batasan: akademik (PDF rapor, rekap presensi, kalender publik belum ada), e-learning (timer real-time dan UI kelola bank soal/ujian belum ada), kesiswaan (lampiran unggahan dan form edit/hapus belum ada).
+- Fase 8-10 belum dimulai: perpustakaan/inventaris, portal orang tua, laporan dan QA akhir.
+
+Dokumen pendaftar SPMB, materi, dan jawaban tugas disimpan di storage/app/private (disk local), bukan public. Pastikan folder storage dapat ditulis oleh PHP. Tidak perlu menjalankan storage:link untuk dokumen privat tersebut.
+
+Riwayat pengujian per fase ada di docs-FASE-4-SPMB.md sampai docs-FASE-7-KESISWAAN.md; catatan "PHPUnit belum dapat dijalankan" di dokumen tersebut sudah teratasi — suite lengkap sekarang hijau (lihat LAPORAN-PENGUJIAN.md).

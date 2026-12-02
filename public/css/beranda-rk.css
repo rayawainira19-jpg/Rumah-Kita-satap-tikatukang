@@ -1,0 +1,23 @@
+.bn-hero{background:var(--rk-hitam);color:#fff;border-radius:1rem;padding:2.5rem 1.5rem;border-bottom:6px solid var(--rk-kuning);position:relative;overflow:hidden}
+.bn-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--rk-kuning);opacity:.15}
+.bn-hero h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+.bn-hero .bn-tag{color:var(--rk-kuning);font-weight:600;letter-spacing:.04em}
+.bn-hero img.bn-pic{width:100%;max-height:300px;object-fit:cover;border-radius:.75rem;border:3px solid var(--rk-kuning)}
+.bn-quick a{display:block;background:#fff;border:1px solid var(--rk-garis);border-top:4px solid var(--rk-kuning);border-radius:.6rem;padding:.9rem .5rem;text-align:center;font-weight:600;color:var(--rk-hitam);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.bn-quick a:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.1);border-top-color:var(--rk-merah)}
+.bn-title{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.bn-title::before{content:"";width:6px;height:1.5rem;background:var(--rk-merah);border-radius:3px}
+.bn-title h2{margin:0}
+.bn-stat{background:var(--rk-kuning);border-radius:.75rem;padding:1.2rem;text-align:center}
+.bn-stat .n{font-size:2.2rem;font-weight:700;line-height:1}
+.bn-head{background:#fff;border:1px solid var(--rk-garis);border-left:6px solid var(--rk-marun);border-radius:.75rem;padding:1.5rem}
+.bn-head img{width:100%;max-width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:.6rem}
+.bn-date{min-width:3.6rem;background:var(--rk-hitam);color:#fff;border-radius:.5rem;text-align:center;padding:.4rem .3rem;line-height:1.1}
+.bn-date b{display:block;font-size:1.4rem;color:var(--rk-kuning)}
+.bn-item{display:flex;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--rk-garis);border-radius:.6rem;padding:.7rem;margin-bottom:.6rem;color:inherit;text-decoration:none;transition:box-shadow .15s}
+.bn-item:hover{box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.bn-prestasi{background:#fff;border:1px solid var(--rk-garis);border-top:4px solid var(--rk-kuning);border-radius:.6rem;padding:1rem;height:100%}
+.bn-gal{position:relative;overflow:hidden;border-radius:.6rem}
+.bn-gal img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .3s}
+.bn-gal:hover img{transform:scale(1.06)}
+.bn-gal span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:.8rem;padding:.35rem .5rem}

@@ -1,0 +1,40 @@
+AKUN PENGUJIAN RUMAH KITA — 11 ROLE
+
+PENTING:
+- Paket ini menambahkan seeder, bukan akun langsung ke database.
+- Jalankan hanya pada database lokal/pengujian, bukan produksi.
+- Backup database sebelum menjalankan seeder.
+- Seeder hanya berjalan jika APP_ENV=local atau testing.
+- Pastikan migrasi dan RoleSeeder sudah dijalankan.
+
+LANGKAH:
+1. Salin folder database/seeders/TestAccountsSeeder.php ke proyek Rumah Kita.
+2. Periksa .env: APP_ENV=local
+3. Jalankan dari root proyek:
+   php artisan migrate
+   php artisan db:seed --class=RoleSeeder
+   php artisan db:seed --class=TestAccountsSeeder
+4. Login menggunakan username dan password pada daftar di bawah.
+
+PASSWORD SEMUA AKUN: RumahKita#2026
+
+ROLE                 USERNAME
+Super Admin          test.superadmin
+Admin Sekolah        test.admin
+Kepala Sekolah       test.kepsek
+Operator             test.operator
+Guru                 test.guru
+Wali Kelas           test.walikelas
+Guru BK              test.gurubk
+Pustakawan           test.pustakawan
+Pembina Ekskul       test.pembina
+Siswa                test.siswa
+Orang Tua/Wali       test.orangtua
+
+Catatan:
+- Form login meminta USERNAME, bukan email.
+- Seeder mengaktifkan akun dan menonaktifkan kewajiban ganti password agar bisa langsung dipakai untuk uji role.
+- Seeder menghubungkan role melalui tabel role_user.
+- Seeder idempotent: dapat dijalankan ulang untuk memperbarui 11 akun khusus pengujian.
+- Akun ini belum otomatis memiliki profil guru/siswa/orang tua, riwayat kelas, penugasan mengajar, atau relasi orang tua-anak. Data relasional tersebut harus dibuat sebelum menguji alur fitur yang memerlukannya.
+- Jangan jalankan di database produksi. Password yang sama sengaja dipakai agar mudah untuk pengujian lokal.

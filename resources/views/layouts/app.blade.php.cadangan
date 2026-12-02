@@ -1,0 +1,75 @@
+@php
+    $sekolah = \App\Models\SchoolProfile::current();
+    $menu = [
+        'beranda' => 'Beranda', 'profil' => 'Profil', 'berita.index' => 'Berita', 'pengumuman.index' => 'Pengumuman',
+        'agenda.index' => 'Agenda', 'galeri' => 'Galeri', 'prestasi' => 'Prestasi', 'guru' => 'Guru', 'spmb.index' => 'SPMB', 'kontak' => 'Kontak',
+    ];
+@endphp
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') - Rumah Kita Satap Tikatukang</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="stylesheet" href="{{ asset('lib/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/rumah-kita.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app-rk.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-xl navbar-dark rk-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('beranda') }}">
+                <img src="{{ asset('images/logo/logo-96.png') }}" width="44" height="44" alt="Logo Rumah Kita">
+                <span class="fw-bold">Rumah Kita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    @foreach ($menu as $name => $label)
+                        <li class="nav-item">
+                            <a class="nav-link @if (request()->routeIs($name)) active @endif" href="{{ route($name) }}">{{ $label }}</a>
+                        </li>
+                    @endforeach
+                </ul>
+                @auth
+                    <div class="d-flex flex-wrap align-items-center gap-2 py-2">
+                        @unless (auth()->user()->must_change_password)
+                            <a class="btn btn-sm btn-link text-white" href="{{ route('dashboard') }}">Dashboard</a>
+                        @endunless
+                        <a class="btn btn-sm btn-link text-white" href="{{ route('password.edit') }}">Password</a>
+                        <form method="post" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="btn btn-sm rk-btn">Keluar</button>
+                        </form>
+                    </div>
+                @else
+                    <a class="btn btn-sm rk-btn my-2" href="{{ route('login') }}">Masuk</a>
+                @endauth
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 flex-grow-1">
+        @if (session('status'))
+            <div class="alert alert-success">{{ session('status') }}</div>
+        @endif
+        @yield('content')
+    </main>
+
+    <footer class="rk-footer">
+        <div class="container py-4">
+            <div class="fw-bold">{{ $sekolah->school_name ?: 'Rumah Kita Satap Tikatukang' }}</div>
+            @if ($sekolah->address) <div>{{ $sekolah->address }}</div> @endif
+            @if ($sekolah->phone) <div>Telepon: {{ $sekolah->phone }}</div> @endif
+            @if ($sekolah->email) <div>Email: {{ $sekolah->email }}</div> @endif
+        </div>
+    </footer>
+
+    <script src="{{ asset('lib/bootstrap/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

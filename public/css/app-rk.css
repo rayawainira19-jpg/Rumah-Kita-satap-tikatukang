@@ -1,0 +1,51 @@
+body {
+    background: var(--rk-latar);
+    color: var(--rk-hitam);
+}
+
+.rk-navbar {
+    background: var(--rk-hitam);
+    border-bottom: 4px solid var(--rk-kuning);
+}
+
+.rk-navbar .navbar-brand {
+    color: #fff;
+}
+
+.rk-btn,
+.rk-btn:hover {
+    background: var(--rk-kuning);
+    color: var(--rk-hitam);
+    font-weight: 600;
+}
+
+.rk-card {
+    background: #fff;
+    border: 1px solid var(--rk-garis);
+    border-radius: .5rem;
+    padding: 1.25rem;
+}
+
+.rk-form {
+    max-width: 26rem;
+    margin: 0 auto;
+}
+
+.rk-hero {
+    background: var(--rk-kuning);
+    border-radius: .75rem;
+    padding: 2rem 1.25rem;
+}
+
+.rk-foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.rk-footer {
+    background: var(--rk-hitam);
+    color: #fff;
+    border-top: 4px solid var(--rk-merah);
+}
